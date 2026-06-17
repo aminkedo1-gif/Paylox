@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Payloo</title>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family: "Segoe UI", Arial, sans-serif;
+}
+
+body{
+background: radial-gradient(circle at top,#111,#000);
+color:white;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+overflow:hidden;
+}
+
+/* GOLD GLOW */
+.glow{
+position:fixed;
+width:600px;
+height:600px;
+background:#d4af37;
+filter:blur(200px);
+opacity:.12;
+top:-200px;
+right:-200px;
+}
+
+/* MAIN CARD */
+.app{
+width:390px;
+height:720px;
+background: rgba(255,255,255,0.04);
+backdrop-filter: blur(25px);
+border:1px solid rgba(255,255,255,0.08);
+border-radius:40px;
+box-shadow:0 30px 80px rgba(0,0,0,0.8);
+position:relative;
+overflow:hidden;
+}
+
+/* TOP */
+.top{
+text-align:center;
+padding:25px 20px 10px;
+}
+
+.brand{
+font-size:34px;
+font-weight:900;
+letter-spacing:3px;
+color:#d4af37;
+}
+
+.subtitle{
+opacity:.6;
+font-size:13px;
+margin-top:5px;
+}
+
+/* CARD INFO */
+.card{
+margin:20px;
+padding:18px;
+border-radius:25px;
+background: linear-gradient(135deg,#d4af37,#f6e08a);
+color:#111;
+font-weight:700;
+box-shadow:0 10px 30px rgba(212,175,55,.25);
+}
+
+.card small{
+font-weight:500;
+opacity:.8;
+}
+
+/* QR */
+.qr-box{
+display:flex;
+justify-content:center;
+margin-top:10px;
+}
+
+#qrcode{
+background:white;
+padding:15px;
+border-radius:25px;
+box-shadow:0 10px 30px rgba(0,0,0,.4);
+}
+
+/* STATUS */
+.status{
+text-align:center;
+margin-top:15px;
+font-weight:700;
+color:#7CFF7C;
+letter-spacing:1px;
+}
+
+/* BOTTOM NAV */
+.nav{
+position:absolute;
+bottom:0;
+width:100%;
+display:flex;
+justify-content:space-around;
+padding:15px 10px;
+background: rgba(0,0,0,0.6);
+backdrop-filter: blur(20px);
+border-top:1px solid rgba(255,255,255,0.08);
+}
+
+.nav button{
+background:none;
+border:none;
+color:white;
+font-size:12px;
+opacity:.7;
+cursor:pointer;
+transition:.2s;
+}
+
+.nav button:hover{
+opacity:1;
+transform:scale(1.1);
+}
+
+.active{
+color:#d4af37;
+opacity:1;
+font-weight:700;
+}
+</style>
+</head>
+
+<body>
+
+<div class="glow"></div>
+
+<div class="app">
+
+<div class="top">
+<div class="brand">PAYLOO</div>
+<div class="subtitle">Luxury Payments • Instant Scan</div>
+</div>
+
+<div class="card">
+Visa Platinum
+<br>
+<small>•••• •••• •••• 4567</small>
+</div>
+
+<div class="qr-box">
+<div id="qrcode"></div>
+</div>
+
+<div class="status">✓ READY TO PAY</div>
+
+<!-- BOTTOM NAV (IMPORTANT CHANGE YOU REQUESTED) -->
+<div class="nav">
+<button class="active">QR</button>
+<button>Cards</button>
+<button>History</button>
+<button>Settings</button>
+</div>
+
+</div>
+
+<script>
+let token =
+"PAYLOO_" +
+Math.random().toString(36).substring(2,10) +
+"_" +
+Date.now();
+
+new QRCode(document.getElementById("qrcode"), {
+text: token,
+width: 220,
+height: 220
+});
+</script>
+
+</body>
+</html>
